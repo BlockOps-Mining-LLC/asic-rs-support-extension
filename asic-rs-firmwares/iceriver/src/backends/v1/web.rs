@@ -38,6 +38,7 @@ impl IceRiverWebAPI {
             bail!("IceRiver userpanel requires username/password authentication");
         }
         let client = Client::builder()
+            .tcp_linger(std::time::Duration::ZERO)
             .timeout(Duration::from_secs(10))
             .redirect(Policy::none())
             .build()?;

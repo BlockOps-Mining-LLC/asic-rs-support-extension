@@ -59,6 +59,7 @@ impl KaonsuWebAPI {
         // Local firmware may use self-signed HTTPS certificates.
         let client = self.client.get_or_try_init(|| {
             Client::builder()
+                .tcp_linger(std::time::Duration::ZERO)
                 .timeout(Duration::from_secs(5))
                 .no_proxy()
                 .danger_accept_invalid_certs(true)
